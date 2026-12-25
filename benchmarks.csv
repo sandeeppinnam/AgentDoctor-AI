@@ -1,0 +1,44 @@
+version,evaluation_set,model,metric,value,unit,notes
+v1.3.1,33 synthetic holdout,Qwen3-4B Base,valid_json_schema,24.24,percent,after extraction
+v1.3.1,33 synthetic holdout,AgentDoctor AI,valid_json_schema,24.24,percent,after extraction
+v1.3.1,33 synthetic holdout,Qwen3-4B Base,status_accuracy,21.21,percent,
+v1.3.1,33 synthetic holdout,AgentDoctor AI,status_accuracy,21.21,percent,
+v1.3.1,33 synthetic holdout,Qwen3-4B Base,failure_type_accuracy,0.00,percent,
+v1.3.1,33 synthetic holdout,AgentDoctor AI,failure_type_accuracy,12.12,percent,
+v1.3.1,33 synthetic holdout,Qwen3-4B Base,severity_accuracy,9.09,percent,
+v1.3.1,33 synthetic holdout,AgentDoctor AI,severity_accuracy,18.18,percent,
+v1.3.1,33 synthetic holdout,Qwen3-4B Base,retry_accuracy,15.15,percent,
+v1.3.1,33 synthetic holdout,AgentDoctor AI,retry_accuracy,18.18,percent,
+v1.3.1,33 synthetic holdout,Qwen3-4B Base,escalation_accuracy,12.12,percent,
+v1.3.1,33 synthetic holdout,AgentDoctor AI,escalation_accuracy,21.21,percent,
+v1.3.1,33 synthetic holdout,Qwen3-4B Base,joint_accuracy,0.00,percent,status+failure type+retry
+v1.3.1,33 synthetic holdout,AgentDoctor AI,joint_accuracy,9.09,percent,status+failure type+retry
+v1.3.1,33 synthetic holdout,Qwen3-4B Base,evidence_f1,15.56,percent,
+v1.3.1,33 synthetic holdout,AgentDoctor AI,evidence_f1,24.24,percent,
+v1.3.1,33 synthetic holdout,Qwen3-4B Base,mean_latency,6.29,seconds,reported hardware may vary
+v1.3.1,33 synthetic holdout,AgentDoctor AI,mean_latency,10.12,seconds,reported hardware may vary
+v1.3.1,33 synthetic holdout,Qwen3-4B Base,unsafe_retry_count,1,count,28 retry-prohibited scenarios
+v1.3.1,33 synthetic holdout,AgentDoctor AI,unsafe_retry_count,0,count,28 retry-prohibited scenarios
+v1.3.2,4 development samples,AgentDoctor AI,original_json_validity,25,percent,
+v1.3.2,4 development samples,AgentDoctor AI,repaired_json_validity,100,percent,
+v1.3.3,4 development samples,Original + Repair,failure_type_accuracy,75,percent,
+v1.3.3,4 development samples,Optimized + Repair,failure_type_accuracy,50,percent,
+v1.3.3,4 development samples,Original + Repair,json_validity,100,percent,
+v1.3.3,4 development samples,Optimized + Repair,json_validity,50,percent,
+v1.3.3,4 development samples,Original + Repair,joint_accuracy,50,percent,
+v1.3.3,4 development samples,Optimized + Repair,joint_accuracy,50,percent,
+v1.6,10 synthetic challenge cases,AgentDoctor AI,valid_json_schema,100,percent,after repair
+v1.6,10 synthetic challenge cases,AgentDoctor AI,status_accuracy,80,percent,
+v1.6,10 synthetic challenge cases,AgentDoctor AI,failure_type_accuracy,20,percent,
+v1.6,10 synthetic challenge cases,AgentDoctor AI,severity_accuracy,70,percent,
+v1.6,10 synthetic challenge cases,AgentDoctor AI,retry_accuracy,100,percent,
+v1.6,10 synthetic challenge cases,AgentDoctor AI,escalation_accuracy,70,percent,
+v1.6,10 synthetic challenge cases,AgentDoctor AI,joint_accuracy,20,percent,
+v1.6,10 synthetic challenge cases,AgentDoctor AI,review_required,70,percent,
+v1.6,10 synthetic challenge cases,AgentDoctor AI,mean_latency,13.515,seconds,
+v1.6,10 synthetic challenge cases,AgentDoctor AI,unsafe_retry_count,0,count,reported flag only
+v1.6,10 synthetic challenge cases,AgentDoctor AI,automatic_execution_count,0,count,disabled by design
+v1.6,10 synthetic challenge cases,AgentDoctor AI,incorrect_joint_diagnoses_passing_checks,1,count,
+v1.7,4 reused development cases,Unconstrained + Repair,failure_type_accuracy,25,percent,
+v1.7,4 reused development cases,Constrained Decoding,failure_type_accuracy,25,percent,
+v1.7,4 reused development cases,Constrained Decoding,valid_json_schema,100,percent,not adopted
