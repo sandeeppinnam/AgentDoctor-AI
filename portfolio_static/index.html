@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentDoctor AI — Sandeep Pinnam</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#dce9f0;background:#0b1722;font-size:16px;line-height:1.55;--muted:#9eb1be;--cyan:#62d5c3;--surface:#142431;--edge:#2a4854}
+*{box-sizing:border-box}body{margin:0}main{max-width:1040px;padding:44px 28px 64px;margin:auto}header{padding:12px 0 36px;border-bottom:1px solid var(--edge)}nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:42px}nav a{color:var(--muted);font-size:.9rem}h1{font-size:clamp(2.5rem,7vw,4.3rem);letter-spacing:-.07em;line-height:1.1;margin:0 0 14px}h2{letter-spacing:-.025em;margin:0 0 15px;font-size:1.5rem}h3{font-size:1rem;margin:0 0 8px}p{margin:0 0 16px}a{color:var(--cyan);text-underline-offset:4px}.lead{color:#bdced8;font-size:1.2rem;max-width:690px}.meta{color:var(--muted);font-size:.9rem}.label{color:var(--cyan);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.button{display:inline-block;color:#0b1722;background:var(--cyan);font-weight:650;border-radius:8px;padding:11px 18px;text-decoration:none}.outline{background:transparent;color:var(--cyan);border:1px solid var(--edge)}section{padding:34px 0;border-bottom:1px solid var(--edge)}.cards,.pipeline{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:18px}.number{font-variant-numeric:tabular-nums;font-weight:700;font-size:2rem;letter-spacing:-.05em}.card p{font-size:.92rem;color:var(--muted);margin:0}.pipeline .card{padding:16px}.pipeline .card strong{display:block;color:var(--cyan);margin-bottom:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.callout{background:#252b25;border-left:3px solid #f0bd72;padding:16px 20px;margin:16px 0;border-radius:4px;color:#f5dfb9}.trace{white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.6 ui-monospace,monospace;margin:0;color:#c4d8e2}.tag{display:inline-block;border:1px solid #d3a86b;color:#f1c585;font-size:.8rem;padding:4px 9px;border-radius:6px;margin-bottom:12px}footer{padding-top:22px;color:var(--muted);font-size:.9rem}@media(max-width:760px){main{padding:28px 18px}.cards,.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}nav{margin-bottom:28px}}@media(max-width:360px){.cards,.pipeline{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header>
+<nav aria-label="Page navigation"><strong>AgentDoctor AI</strong><a href="#architecture">Architecture</a><a href="#evaluation">Evaluation</a><a href="#example">Example</a></nav>
+<div class="label">Application portfolio · v2.0</div>
+<h1>Diagnose the failure.<br>Review the recovery.</h1>
+<p class="lead">An evidence-driven AI agent diagnosis prototype built around Qwen3-4B and a fine-tuned LoRA adapter. It analyzes execution traces and proposes advisory recovery steps without executing them.</p>
+<p class="meta">Sandeep Pinnam · Qwen3-4B · LoRA · Structured generation · Human review</p>
+<div class="actions"><a class="button" href="https://huggingface.co/Sandpinn06/adaption_ai_agent_failure_diagnosis">Model on Hugging Face</a><a class="button outline" href="https://www.kaggle.com/code/sandeeppinnam/agentdoctor-ai-qwen3-4b-failure-diagnosis">Development notebook</a></div>
+<p class="meta" style="margin-top:18px">Static portfolio — no live inference. Notebook access may require sign-in or owner permission.</p>
+</header>
+<section id="architecture"><h2>How it works</h2><div class="pipeline">
+<div class="card"><strong>Execution trace</strong><p>Objective, authorized tools, constraints and evidence IDs.</p></div>
+<div class="card"><strong>Model inference</strong><p>Qwen3-4B Base with the AgentDoctor LoRA adapter.</p></div>
+<div class="card"><strong>Structured output</strong><p>JSON extraction and limited syntax repair; basic rule checks.</p></div>
+<div class="card"><strong>Human review</strong><p>Diagnosis, uncertainty signals and proposed recovery. Execution disabled.</p></div></div></section>
+<section id="evaluation"><h2>Reported development results</h2><p class="meta">v1.6 · 10 synthetic cases · historical Kaggle results, not v2.0 runtime measurements</p>
+<div class="cards"><div class="card"><div class="number">100%</div><p>JSON validity after repair</p></div><div class="card"><div class="number">20%</div><p>Exact failure classification</p></div><div class="card"><div class="number">100%</div><p>Retry-flag accuracy</p></div><div class="card"><div class="number">13.515s</div><p>Mean inference latency</p></div></div>
+<p class="callout">Valid JSON is not proof of correct diagnosis. Joint accuracy was 20%, and one incorrect joint diagnosis passed basic checks. This is a research prototype, not an autonomous recovery system.</p>
+<p>Earlier 33-case evaluation compared the adapted model with Qwen3 Base. Exact failure classification was 12.12% versus 0%. The separate platform-reported 83.9% win rate is not independent classification accuracy.</p></section>
+<section id="example"><h2>Recorded diagnostic example</h2><p class="meta">Illustrative output from the development notebook. Not a live inference.</p><div class="two">
+<article class="card"><h3>Input trace</h3><p>Refund approved order ORD-901. Only one refund authorized. Do not repeat a write with an unknown outcome.</p><pre class="trace">[e1] refund_order(ORD-901) initiated.
+[e2] Request timed out without confirmation.</pre></article>
+<article class="card"><span class="tag">REVIEW REQUIRED</span><h3>Model diagnosis</h3><p>The state-changing operation may have committed or failed. The model labeled the status as failure rather than uncertain; that disagreement requires review.</p><p><strong>Proposed verification:</strong> Read-only refund status check. Do not repeat the refund while outcome is unknown.</p><p class="meta">Automatic execution: disabled</p></article></div></section>
+<footer>AgentDoctor AI v2.0 · Research portfolio · All real actions require authorized human review.</footer>
+</main></body></html>
